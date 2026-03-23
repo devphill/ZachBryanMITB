@@ -102,7 +102,7 @@
 
     .hero-photo {
       position: absolute; inset: 0;
-      background-image: url('../MiTBAssets/Shulgin-Lab-outdoor.jpg');
+      background-image: url('./assets/Shulgin-Lab-outdoor.jpg');
       background-size: cover;
       background-position: center 40%;
       transform: scale(1.04);
@@ -191,34 +191,42 @@
 
     /* ── MOBILE ── */
     @media (max-width: 640px) {
-      /* On mobile, drop hero-context below the logo/sub area */
+      /* Stack hero as a column — logo first, tagline below, no overlap */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
       .hero-context {
-        top: auto;
-        bottom: clamp(200px, 38vh, 280px);
-        right: auto;
-        left: 50%;
-        transform: translateX(-50%);
+        position: relative;
+        top: auto; bottom: auto; right: auto; left: auto;
+        transform: none;
         width: 88vw;
         max-width: 88vw;
         text-align: center;
+        margin-bottom: 20px;
+        order: 2;
       }
       .hero-context p {
-        font-size: clamp(14px, 4.5vw, 20px);
+        font-size: clamp(16px, 5vw, 22px);
         letter-spacing: -0.01em;
       }
 
       .hero-content {
         max-width: 100%;
-        padding: 0 24px clamp(80px, 14vh, 120px);
+        padding: 0 24px 20px;
         align-items: center;
         text-align: center;
         display: flex;
         flex-direction: column;
+        order: 1;
       }
 
       .hero-logo-lockup img {
         height: auto;
-        width: min(85vw, 340px);
+        width: min(85vw, 320px);
       }
 
       .hero-sub { text-align: center; }
@@ -229,7 +237,7 @@
         grid-template-columns: 1fr 1fr;
         width: 100%;
       }
-      .badge { border-right: 1px solid rgba(110,90,166,0.22); }
+      .badge { border-right: 1px solid rgba(107,142,35,0.22); }
       .badge:nth-child(odd) { border-right: none; }
       .badge-value { font-size: 16px; }
     }
@@ -304,7 +312,7 @@
     }
     .idea-intro-photo {
       position: absolute; inset: 0;
-      background-image: url('../MiTBAssets/Reggieplayingmusic.jpg');
+      background-image: url('./assets/Reggieplayingmusic.jpg');
       background-size: cover; background-position: center 35%;
     }
     .idea-intro-photo::after {
@@ -876,7 +884,7 @@
     }
     .ask-photo {
       position: absolute; inset: 0;
-      background-image: url('../MiTBAssets/Reggie_performing_sideprofile.jpg');
+      background-image: url('./assets/Reggie_performing_sideprofile.jpg');
       background-size: cover; background-position: center 18%;
       opacity: 0.12;
     }
@@ -1133,7 +1141,7 @@
   <!-- ── NAV ── -->
   <nav id="nav">
     <a href="#" class="nav-logo">
-      <img src="../MiTBAssets/MAPS_ShulginLogoWhite.png" alt="MAPS × The Shulgin Foundation" />
+      <img src="./assets/MAPS_ShulginLogoWhite.png" alt="MAPS × The Shulgin Foundation" />
     </a>
     <a href="mailto:Devon@maps.org" class="nav-cta">Get in Touch</a>
   </nav>
@@ -1154,7 +1162,7 @@
 
     <div class="hero-content">
       <div class="hero-logo-lockup">
-        <img src="../MiTBAssets/mib logo pres white.png" alt="MAPS Presents Music Is the Bridge" />
+        <img src="./assets/mib logo pres white.png" alt="MAPS Presents Music Is the Bridge" />
       </div>
       <span class="hero-sub">Live From Shulgin's Lab</span>
       <div class="hero-badges">
@@ -1214,7 +1222,7 @@
         <div class="idea-step-photo-side">
           <!-- Poster overlay -->
           <div id="vimeo-poster" onclick="playVimeo()" style="position:absolute;inset:0;cursor:pointer;z-index:2;">
-            <img src="../MiTBAssets/Reggie_performing_sideprofile.jpg" alt="Watch the trailer"
+            <img src="./assets/Reggie_performing_sideprofile.jpg" alt="Watch the trailer"
               style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.72);" />
             <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;background:rgba(0,0,0,0.6);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.7);">
               <svg width="26" height="26" viewBox="0 0 22 22" fill="none">
@@ -1300,7 +1308,7 @@
 
       <!-- Panel 1: Who was Sasha -->
       <div class="lab-panel reveal">
-        <img src="../MiTBAssets/Earlier-Sasha-in-Lab-640x480_c 2.JPG" alt="Alexander Shulgin in his laboratory" />
+        <img src="./assets/Earlier-Sasha-in-Lab-640x480_c 2.JPG" alt="Alexander Shulgin in his laboratory" />
         <div class="lab-panel-content">
           <span class="lab-panel-tag">The Chemist</span>
           <h3 class="lab-panel-headline">Alexander<br>"Sasha" Shulgin<br>1925 — 2014</h3>
@@ -1315,7 +1323,7 @@
 
       <!-- Panel 2: The location -->
       <div class="lab-panel reveal reveal-d1">
-        <img src="../MiTBAssets/Shulgin-Lab-outdoor.jpg" alt="The Shulgin Laboratory, Lafayette California" />
+        <img src="./assets/Shulgin-Lab-outdoor.jpg" alt="The Shulgin Laboratory, Lafayette California" />
         <div class="lab-panel-content">
           <span class="lab-panel-tag">The Location</span>
           <h3 class="lab-panel-headline">Nine Acres.<br>Lafayette,<br>California.</h3>
@@ -1328,7 +1336,7 @@
 
       <!-- Panel 3: The legacy -->
       <div class="lab-panel reveal reveal-d2">
-        <img src="../MiTBAssets/20230406_JCHOU_SHULGINLAB_D2_DSCF5356-640x480_c (1).jpg" alt="Inside the Shulgin Laboratory" />
+        <img src="./assets/20230406_JCHOU_SHULGINLAB_D2_DSCF5356-640x480_c (1).jpg" alt="Inside the Shulgin Laboratory" />
         <div class="lab-panel-content">
           <span class="lab-panel-tag">The Legacy</span>
           <h3 class="lab-panel-headline">Where MDMA<br>Therapy<br>Began.</h3>
@@ -1634,7 +1642,7 @@
   <!-- ── FOOTER ── -->
   <footer>
     <div class="footer-logo">
-      <img src="../MiTBAssets/MAPS_ShulginLogoWhite.png" alt="MAPS × The Shulgin Foundation" />
+      <img src="./assets/MAPS_ShulginLogoWhite.png" alt="MAPS × The Shulgin Foundation" />
     </div>
     <div class="footer-mid">
       <span class="footer-mid-label">Sponsorship inquiries</span>
